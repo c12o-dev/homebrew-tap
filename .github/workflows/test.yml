@@ -1,0 +1,36 @@
+# Installs the formula the way users do and runs its test.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_run: # pushes by the update do not trigger "push"
+    workflows: [Update mask-pipe]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - shell: bash
+        run: |
+          command -v brew >/dev/null || eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          taps=$(brew --repository)/Library/Taps/c12o-dev
+          mkdir -p "$taps" && cp -R "$PWD" "$taps/homebrew-tap"
+          brew install c12o-dev/tap/mask-pipe
+          brew test c12o-dev/tap/mask-pipe
+          want=$(sed -nE 's/^ *version "(.*)"$/\1/p' mask-pipe.rb)
+          mask-pipe version | tee /dev/stderr | grep -F "$want"
