@@ -1,28 +1,28 @@
 class MaskPipe < Formula
   desc "Redact secrets from terminal output"
   homepage "https://github.com/c12o-dev/mask-pipe"
-  version "0.2.0"
+  version "0.2.1"
   license "MIT"
 
   on_macos do
     on_intel do
-      url "https://github.com/c12o-dev/mask-pipe/releases/download/v0.2.0/mask-pipe_darwin_amd64.tar.gz"
-      sha256 "50dd42cb07bfb1e21c64b94c2b21bf47260ba81d479bab3a3124de73080dea42"
+      url "https://github.com/c12o-dev/mask-pipe/releases/download/v0.2.1/mask-pipe_darwin_amd64.tar.gz"
+      sha256 "c5f4a9247552f48684e50201a18a2b97fb776adaa00de18e41d94db9a6e3ffc2"
     end
     on_arm do
-      url "https://github.com/c12o-dev/mask-pipe/releases/download/v0.2.0/mask-pipe_darwin_arm64.tar.gz"
-      sha256 "cc35785bcd8949a6cce3c00d77d389084da661378097141b6939759733a7be14"
+      url "https://github.com/c12o-dev/mask-pipe/releases/download/v0.2.1/mask-pipe_darwin_arm64.tar.gz"
+      sha256 "3655dd736c892c2b2928baf0aba37331b4743b547b16b52718ac3cb357287f4a"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/c12o-dev/mask-pipe/releases/download/v0.2.0/mask-pipe_linux_amd64.tar.gz"
-      sha256 "6b2d9d41aff999f027acdbaeb86c43e2706052bb5e85ce201301bf366f5ed5e9"
+      url "https://github.com/c12o-dev/mask-pipe/releases/download/v0.2.1/mask-pipe_linux_amd64.tar.gz"
+      sha256 "c4aa8e6dddc7997c8293b6d33ad1d44fa93f1a6e5fd0bb66fede84d6f2393986"
     end
     on_arm do
-      url "https://github.com/c12o-dev/mask-pipe/releases/download/v0.2.0/mask-pipe_linux_arm64.tar.gz"
-      sha256 "007ff44db0dc048051fddb61e7c90a95818ae8e95b258dd8d21fe8e57c75a306"
+      url "https://github.com/c12o-dev/mask-pipe/releases/download/v0.2.1/mask-pipe_linux_arm64.tar.gz"
+      sha256 "fa37fe6e64330eef6fd9cc29cbc6e135b5227e7c3b320769c6a118ee69fc747d"
     end
   end
 
